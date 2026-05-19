@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEVA — Dark Romance Author</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0608;
+    --deep: #110d0f;
+    --blood: #8b1a1a;
+    --crimson: #c0392b;
+    --rose: #e8a0a0;
+    --blush: #f5d0d0;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --white: #f5ede8;
+    --grey: #7a6a6a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,6,8,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--grey);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 40%, rgba(139,26,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 20% 20%, rgba(139,26,26,0.08) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0.8;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1.2s 0.1s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+    color: var(--white);
+    position: relative;
+    animation: fadeUp 1.4s 0.2s ease both;
+  }
+
+  .hero-name .stroke {
+    -webkit-text-stroke: 1px var(--gold);
+    color: transparent;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    animation: fadeUp 1.4s 0.35s ease both;
+  }
+
+  .hero-divider span { font-size: 1.2rem; color: var(--gold); }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-divider::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--rose);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    animation: fadeUp 1.4s 0.45s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 1.4s 0.55s ease both;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.5rem;
+    animation: fadeUp 1.4s 0.65s ease both;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border: 1px solid;
+    transition: all 0.4s;
+  }
+
+  .btn-primary {
+    background: var(--blood);
+    border-color: var(--crimson);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: var(--crimson);
+    box-shadow: 0 0 30px rgba(139,26,26,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,169,110,0.08);
+    box-shadow: 0 0 20px rgba(201,169,110,0.15);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 2rem;
+    position: relative;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .section-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-style: italic;
+    color: var(--grey);
+    font-size: 1rem;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--deep); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-portrait {
+    position: relative;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, rgba(139,26,26,0.2), rgba(201,169,110,0.1));
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 6rem;
+    color: rgba(201,169,110,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portrait-frame::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .portrait-frame .initial {
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(201,169,110,0.25);
+    letter-spacing: -0.02em;
+  }
+
+  .portrait-tag {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    background: var(--blood);
+    border: 1px solid var(--crimson);
+    padding: 0.5rem 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+  }
+
+  .about-text h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .about-text .handle {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--crimson);
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .about-text p {
+    color: var(--blush);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .about-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+
+  /* ── NOVELS ── */
+  .novels-section { background: var(--black); }
+
+  .novels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .novel-card {
+    background: var(--deep);
+    border: 1px solid rgba(201,169,110,0.12);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+
+  .novel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--blood), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .novel-card:hover { border-color: rgba(201,169,110,0.3); transform: translateY(-4px); }
+  .novel-card:hover::before { transform: scaleX(1); }
+
+  .novel-genre {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .novel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .novel-desc {
+    font-size: 0.95rem;
+    color: var(--grey);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .novel-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .novel-reads {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .novel-stars { color: var(--crimson); font-size: 0.75rem; }
+
+  .novel-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(201,169,110,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .novel-link:hover { border-color: var(--gold); }
+
+  /* ── CHARACTERS ── */
+  .chars-section { background: var(--deep); }
+
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .char-card {
+    padding: 2rem;
+    border: 1px solid rgba(201,169,110,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .char-card:hover {
+    border-color: rgba(201,169,110,0.25);
+    background: rgba(201,169,110,0.03);
+  }
+
+  .char-initial {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blood), rgba(139,26,26,0.3));
+    border: 1px solid var(--crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .char-role {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .char-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .char-traits {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .char-desc {
+    font-size: 0.9rem;
+    color: var(--grey);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ── QUOTES ── */
+  .quotes-section { background: var(--black); }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .quote-card {
+    padding: 3rem;
+    background: var(--deep);
+    border: 1px solid rgba(201,169,110,0.1);
+    position: relative;
+  }
+
+  .quote-card::before {
+    content: '\201C';
+    font-family: 'Cinzel', serif;
+    font-size: 8rem;
+    color: rgba(139,26,26,0.15);
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--blush);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-source {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── PLAYLIST ── */
+  .playlist-section { background: var(--deep); }
+
+  .playlist-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    transition: all 0.3s;
+  }
+
+  .playlist-item:hover { padding-left: 0.5rem; }
+
+  .play-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--crimson);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--crimson);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .playlist-item:hover .play-icon {
+    background: var(--crimson);
+    color: var(--white);
+  }
+
+  .playlist-info { flex: 1; }
+
+  .playlist-song {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  .playlist-artist {
+    font-size: 0.8rem;
+    color: var(--grey);
+    font-style: italic;
+  }
+
+  .playlist-novel {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .playlist-dur {
+    font-size: 0.8rem;
+    color: var(--grey);
+    font-family: monospace;
+  }
+
+  /* ── UPDATES ── */
+  .updates-section { background: var(--black); }
+
+  .updates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .update-card {
+    padding: 2rem;
+    background: var(--deep);
+    border: 1px solid rgba(201,169,110,0.1);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .update-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.7rem;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .badge-new { background: var(--blood); color: var(--gold-light); border: 1px solid var(--crimson); }
+  .badge-soon { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+
+  .update-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .update-chapter {
+    font-size: 0.8rem;
+    color: var(--grey);
+    font-style: italic;
+    margin-bottom: 0.3rem;
+  }
+
+  .update-time {
+    font-size: 0.7rem;
+    color: var(--crimson);
+    letter-spacing: 0.1em;
+    font-family: 'Cinzel', serif;
+  }
+
+  /* ── COMMUNITY ── */
+  .community-section { background: var(--deep); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .review-card {
+    background: var(--black);
+    border: 1px solid rgba(201,169,110,0.1);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .review-quote-mark {
+    font-size: 3rem;
+    color: rgba(139,26,26,0.3);
+    font-family: 'Cinzel', serif;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .review-text {
+    font-style: italic;
+    color: var(--blush);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .review-handle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .progress-wrap {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .progress-bar-outer {
+    width: 400px;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    margin: 0 auto 0.5rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-inner {
+    width: 96%;
+    height: 100%;
+    background: linear-gradient(to right, var(--blood), var(--gold));
+    border-radius: 2px;
+  }
+
+  .progress-text {
+    font-size: 0.8rem;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  .contact-section { background: var(--black); text-align: center; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    text-align: center;
+  }
+
+  .contact-platform {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-handle {
+    font-size: 0.9rem;
+    color: var(--grey);
+    font-style: italic;
+  }
+
+  .footer-quote {
+    font-style: italic;
+    color: var(--grey);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 3rem auto 2rem;
+  }
+
+  .footer-copy {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(122,106,106,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── FLOATING PARTICLES ── */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    to { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ DEVA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#novels">Stories</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-ornament">✦ EST. 2022 ✦ WATTPAD ORIGINALS ✦</div>
+  <p class="hero-tag">Dark Romance · Obsessive Love · Forbidden Desire</p>
+
+  <h1 class="hero-name">
+    <span class="stroke">D</span>EVA
+  </h1>
+
+  <div class="hero-divider"><span>✦</span></div>
+
+  <p class="hero-sub">"I write the love stories that ruin you in the best way."</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">2.1M</span>
+      <span class="stat-label">Wattpad Reads</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">48K</span>
+      <span class="stat-label">Followers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Published Stories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">★ 4.9</span>
+      <span class="stat-label">Avg Rating</span>
+    </div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#novels" class="btn btn-primary">Read on Wattpad</a>
+    <a href="#about" class="btn btn-outline">Enter My Universe</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <div class="portrait-frame">
+          <span class="initial">D</span>
+        </div>
+        <div class="portrait-tag">~ Author Portrait ~</div>
+      </div>
+      <div class="about-text reveal">
+        <h3>DEVA</h3>
+        <span class="handle">@DevaWrites</span>
+        <p>Deva is a dark romance author whose words have shattered hearts and mended souls across six continents. Born under a constellation of contradictions — a quiet soul with a storm inside — she found refuge in stories that dared to explore love in its most dangerous, obsessive, and breathtaking forms.</p>
+        <p>Her writing captures the kind of romance that doesn't ask permission. The push and pull of magnetic characters. The ache of almost. The ruin of forbidden. The beauty hiding inside every scar.</p>
+        <div class="about-quote">
+          "I write villains you fall in love with and heroes who break your heart."
+        </div>
+        <p>With over 2.1 million reads on Wattpad and a devoted community of readers who call themselves <strong>The Bleeding Hearts</strong>, Deva has carved out a universe where you are never quite safe — and never want to be.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num" style="font-size:1.4rem">2.1M+</span>
+            <span class="stat-label">Total Reads</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" style="font-size:1.4rem">48K</span>
+            <span class="stat-label">Followers</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" style="font-size:1.4rem">6</span>
+            <span class="stat-label">Novels</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" style="font-size:1.4rem">2022</span>
+            <span class="stat-label">Since</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOVELS -->
+<section class="novels-section" id="novels">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Stories & Novels ✦</span>
+      <h2 class="section-title">The Universe of Obsession</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">"Each story is a different shade of dangerous love."</p>
+    </div>
+
+    <div class="novels-grid">
+      <div class="novel-card reveal">
+        <span class="novel-genre">Dark Romance</span>
+        <h3 class="novel-title">Crimson Vows</h3>
+        <p class="novel-desc">She married her enemy to survive. He married her to destroy her. Neither expected to fall apart first.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">1.2M reads</span>
+          <span class="novel-stars">★★★★★</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+
+      <div class="novel-card reveal">
+        <span class="novel-genre">Psychological Romance</span>
+        <h3 class="novel-title">Midnight Chains</h3>
+        <p class="novel-desc">He watched her for three years before she ever saw him. Some obsessions are impossible to escape.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">480K reads</span>
+          <span class="novel-stars">★★★★★</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+
+      <div class="novel-card reveal">
+        <span class="novel-genre">Dark Thriller Romance</span>
+        <h3 class="novel-title">The Maddening</h3>
+        <p class="novel-desc">Love and madness wear the same face. She fell for both before she could tell them apart.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">320K reads</span>
+          <span class="novel-stars">★★★★☆</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+
+      <div class="novel-card reveal">
+        <span class="novel-genre">Contemporary Dark</span>
+        <h3 class="novel-title">Ruin Me Gently</h3>
+        <p class="novel-desc">He was her professor. She was his ruin. Some lessons are learned in flames.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">210K reads</span>
+          <span class="novel-stars">★★★★★</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+
+      <div class="novel-card reveal">
+        <span class="novel-genre">Epistolary Romance</span>
+        <h3 class="novel-title">Letters to Nowhere</h3>
+        <p class="novel-desc">She wrote letters to a dead man. He started writing back. Neither of them questioned it.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">95K reads</span>
+          <span class="novel-stars">★★★★★</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+
+      <div class="novel-card reveal">
+        <span class="novel-genre">Dark Fantasy Romance</span>
+        <h3 class="novel-title">Bloodline Vow</h3>
+        <p class="novel-desc">Bound by blood. Broken by secrets. Saved by a love that was never supposed to exist.</p>
+        <div class="novel-meta">
+          <span class="novel-reads">76K reads</span>
+          <span class="novel-stars">★★★★☆</span>
+        </div>
+        <a href="#" class="novel-link">Read on Wattpad →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section class="chars-section" id="characters">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Character Universe ✦</span>
+      <h2 class="section-title">Meet the Obsessions</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">"Every character carries a wound they never learned to name."</p>
+    </div>
+
+    <div class="chars-grid">
+      <div class="char-card reveal">
+        <div class="char-initial">D</div>
+        <span class="char-role">The Antihero</span>
+        <h3 class="char-name">Damien Cross</h3>
+        <div class="char-traits">Cold · Calculating · Secretly Broken</div>
+        <p class="char-desc">He doesn't love gently. He loves like a storm that forgets to apologize.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial">S</div>
+        <span class="char-role">The Heroine</span>
+        <h3 class="char-name">Seraphine Vale</h3>
+        <div class="char-traits">Fierce · Guarded · Dangerously Soft</div>
+        <p class="char-desc">She survived every person who tried to break her — until she met him.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial">R</div>
+        <span class="char-role">The Villain</span>
+        <h3 class="char-name">Rowan Mace</h3>
+        <div class="char-traits">Obsessive · Magnetic · Tragically Devoted</div>
+        <p class="char-desc">He is the reason her hands shake when she hears his name in other mouths.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial">L</div>
+        <span class="char-role">The Protagonist</span>
+        <h3 class="char-name">Lyra Ashford</h3>
+        <div class="char-traits">Complex · Wounded · Silently Raging</div>
+        <p class="char-desc">She chose the wrong man twice. The third time, she chose herself.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial">A</div>
+        <span class="char-role">The Love Interest</span>
+        <h3 class="char-name">Alistair Vane</h3>
+        <div class="char-traits">Brooding · Loyal · Achingly Tender</div>
+        <p class="char-desc">He loved her the way stars love the night: quietly, from a distance, forever.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial">M</div>
+        <span class="char-role">The Rival</span>
+        <h3 class="char-name">Mara Sinclair</h3>
+        <div class="char-traits">Cunning · Wounded · Terrifyingly Honest</div>
+        <p class="char-desc">She was the storm everyone else ran from. He was the fool who walked toward her.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section" id="quotes">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Signature Quotes ✦</span>
+      <h2 class="section-title">Words That Leave Scars</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">The lines readers tattoo on their hearts.</p>
+    </div>
+
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <p class="quote-text">She loved him the way cities love fires — knowing the destruction, choosing the warmth.</p>
+        <span class="quote-source">— Crimson Vows, Ch. 12</span>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">He was every warning she ignored dressed up as everything she ever wanted.</p>
+        <span class="quote-source">— Midnight Chains, Ch. 7</span>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">You don't fall in love with someone like him. You collapse into them.</p>
+        <span class="quote-source">— The Maddening, Ch. 3</span>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">Some wounds don't want to heal. They want to be witnessed.</p>
+        <span class="quote-source">— Ruin Me Gently, Prologue</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYLIST -->
+<section class="playlist-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Story Playlist ✦</span>
+      <h2 class="section-title">The Sound of Obsession</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="playlist-list reveal">
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">Ivy</div>
+          <div class="playlist-artist">Taylor Swift</div>
+        </div>
+        <span class="playlist-novel">Crimson Vows</span>
+        <span class="playlist-dur">4:04</span>
+      </div>
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">ivy</div>
+          <div class="playlist-artist">Frank Ocean</div>
+        </div>
+        <span class="playlist-novel">Midnight Chains</span>
+        <span class="playlist-dur">3:44</span>
+      </div>
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">Love Me Like You Do</div>
+          <div class="playlist-artist">Ellie Goulding</div>
+        </div>
+        <span class="playlist-novel">Ruin Me Gently</span>
+        <span class="playlist-dur">4:14</span>
+      </div>
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">heather</div>
+          <div class="playlist-artist">Conan Gray</div>
+        </div>
+        <span class="playlist-novel">Letters to Nowhere</span>
+        <span class="playlist-dur">3:36</span>
+      </div>
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">Skinny Love</div>
+          <div class="playlist-artist">Bon Iver</div>
+        </div>
+        <span class="playlist-novel">The Maddening</span>
+        <span class="playlist-dur">3:58</span>
+      </div>
+      <div class="playlist-item">
+        <div class="play-icon">▶</div>
+        <div class="playlist-info">
+          <div class="playlist-song">Exile</div>
+          <div class="playlist-artist">Taylor Swift ft. Bon Iver</div>
+        </div>
+        <span class="playlist-novel">Bloodline Vow</span>
+        <span class="playlist-dur">4:45</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="updates-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Chapter Updates ✦</span>
+      <h2 class="section-title">Live from the Universe</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Recent releases and upcoming chapters.</p>
+    </div>
+
+    <div class="updates-grid reveal">
+      <div class="update-card">
+        <span class="update-badge badge-new">New</span>
+        <div>
+          <div class="update-title">Crimson Vows</div>
+          <div class="update-chapter">Ch. 34 — "The Price of Silence"</div>
+          <div class="update-time">2 days ago</div>
+        </div>
+      </div>
+      <div class="update-card">
+        <span class="update-badge badge-new">New</span>
+        <div>
+          <div class="update-title">Midnight Chains</div>
+          <div class="update-chapter">Ch. 22 — "Glass and Ash"</div>
+          <div class="update-time">5 days ago</div>
+        </div>
+      </div>
+      <div class="update-card">
+        <span class="update-badge badge-soon">Soon</span>
+        <div>
+          <div class="update-title">The Maddening</div>
+          <div class="update-chapter">Ch. 18 — "What Haunts Me"</div>
+          <div class="update-time">Coming Dec 15</div>
+        </div>
+      </div>
+      <div class="update-card">
+        <span class="update-badge badge-soon">Soon</span>
+        <div>
+          <div class="update-title">Ruin Me Gently</div>
+          <div class="update-chapter">Ch. 11 — "Salt and Silk"</div>
+          <div class="update-time">Coming Dec 22</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section" id="community">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ The Bleeding Hearts ✦</span>
+      <h2 class="section-title">Reader Community</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">What the readers say.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <p class="review-text">Crimson Vows broke me and then put me back together differently. I will never recover.</p>
+        <span class="review-handle">@lostinpages_xo</span>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <p class="review-text">Deva writes like she has lived every heartbreak twice. Midnight Chains lives in my chest.</p>
+        <span class="review-handle">@darkrromancequeen</span>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <p class="review-text">I recommended The Maddening to 12 people. All 12 of them hate me and love it.</p>
+        <span class="review-handle">@booklover.77</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap reveal">
+      <span class="progress-label">48,000 Followers — Goal: 50,000 · 96% there! ✦ Join The Bleeding Hearts on Discord</span>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner"></div>
+      </div>
+      <span class="progress-text">96% to goal</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-ornament">✦ Find Me in the Universe ✦</span>
+      <h2 class="section-title">DEVA</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="contact-links reveal">
+      <div class="contact-link">
+        <span class="contact-platform">Wattpad</span>
+        <span class="contact-handle">wattpad.com/@DevaWrites</span>
+      </div>
+      <div class="contact-link">
+        <span class="contact-platform">Instagram</span>
+        <span class="contact-handle">@DevaWrites</span>
+      </div>
+      <div class="contact-link">
+        <span class="contact-platform">TikTok</span>
+        <span class="contact-handle">@DevaWrites</span>
+      </div>
+      <div class="contact-link">
+        <span class="contact-platform">Discord</span>
+        <span class="contact-handle">discord.gg/devaverse</span>
+      </div>
+      <div class="contact-link">
+        <span class="contact-platform">Email</span>
+        <span class="contact-handle">deva@devawrites.com</span>
+      </div>
+    </div>
+
+    <p class="footer-quote">"Every love story I write is a universe where you are always welcome."</p>
+
+    <p class="footer-copy">© 2025 DEVA · ALL RIGHTS RESERVED · WATTPAD ORIGINALS</p>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
